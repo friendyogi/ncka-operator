@@ -4,7 +4,7 @@ metadata:
   name: gitops-yogesh-cron
   namespace: gitops-yogesh
 spec:
-  schedule: "*/5 * * * *"                            
+  schedule: "*/1 * * * *"                            
   concurrencyPolicy: Forbid                          
   jobTemplate:                                       
     spec:
