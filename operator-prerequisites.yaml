@@ -1,0 +1,25 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: gitops-yogesh
+
+---
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: gitops-yogesh-serviceaccount
+  namespace: gitops-yogesh
+
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRoleBinding
+metadata:
+  name: gitops-yogesh-operator
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: ClusterRole
+  name: admin
+subjects:
+- kind: ServiceAccount
+  name: gitops-yogesh-serviceaccount
+  namespace: gitops-yogesh

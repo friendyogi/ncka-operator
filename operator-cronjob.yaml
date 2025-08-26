@@ -1,0 +1,23 @@
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: gitops-yogesh-cron
+  namespace: gitops-yogesh
+spec:
+  schedule: "*/5 * * * *"                            
+  concurrencyPolicy: Forbid                          
+  jobTemplate:                                       
+    spec:
+      backoffLimit: 0                                
+      template:
+        spec:
+          restartPolicy: Never                       
+          serviceAccountName: gitops-yogesh-serviceaccount  
+          containers:
+          - name: gitops-yogesh-operator
+            image: 358692991475.dkr.ecr.us-east-1.amazonaws.com/gitops-yogesh-operator:latest  
+            command: [sh, -e, -c]                    
+            args:
+            - git clone https://github.com/friendyogi/sample-python-app-manifest.git /tmp/example &&
+              find /tmp/example -name '*.yaml' -exec kubectl apply -f {} \;
+
